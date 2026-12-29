@@ -1,5 +1,6 @@
 // Sticky notes: shows them on the pages, and gives you an editor while developing
 import saved from "./notes.json";
+import "./notes.css";
 
 type Note = { page: number; x: number; y: number; color: string; tilt: number; text: string };
 
@@ -23,8 +24,10 @@ let placing = false;
 function createNote(note: Note): HTMLElement {
   const el = document.createElement("div");
   el.className = "note";
+  const words = document.createElement("span");
+  el.append(words);
   const paint = () => {
-    el.textContent = note.text; // textContent keeps typed text as plain text
+    words.textContent = note.text; // textContent keeps typed text as plain text
     el.style.left = `${note.x}%`;
     el.style.top = `${note.y}%`;
     el.style.background = note.color;
@@ -54,14 +57,56 @@ function makeEditable(el: HTMLElement, note: Note, select: (n: Note, el: HTMLEle
   });
 }
 
+// Every page is laid out at one size, then shrunk or grown to fit the screen.
+// So words, photos and notes keep the same places on phones and laptops.
+const PAGE_WIDTH = 400;
+
+function scalePages(book: HTMLElement, pages: NodeListOf<HTMLElement>) {
+  const observer = new ResizeObserver((entries) => {
+    const width = entries.find((e) => e.contentRect.width > 0)?.contentRect.width;
+    if (width) book.style.setProperty("--scale", String(width / PAGE_WIDTH));
+  });
+  pages.forEach((page) => {
+    const canvas = document.createElement("div");
+    canvas.className = "canvas";
+    canvas.append(...page.childNodes);
+    page.append(canvas);
+    observer.observe(page);
+  });
+}
+
+async function save() {
+  const res = await fetch("/save-notes", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(notes),
+  });
+  return res.ok ? "Saved to src/notes.json ✔" : "Could not save.";
+}
+
+// the small × on each note while editing
+function addDeleteButton(el: HTMLElement, remove: () => void) {
+  const button = document.createElement("button");
+  button.className = "remove";
+  button.textContent = "×";
+  button.title = "Delete this note";
+  button.addEventListener("pointerdown", (e) => e.stopPropagation());
+  button.addEventListener("click", remove);
+  el.append(button);
+}
+
 export function addNotes(book: HTMLElement) {
   const pages = book.querySelectorAll<HTMLElement>("[data-page]");
   const panel = editing ? createPanel() : null;
+  scalePages(book, pages);
 
   const show = (note: Note) => {
     const el = createNote(note);
-    pages[note.page]?.append(el);
-    if (panel) makeEditable(el, note, panel.select);
+    pages[note.page]?.querySelector(".canvas")!.append(el);
+    if (panel) {
+      makeEditable(el, note, panel.select);
+      addDeleteButton(el, () => panel.remove(note, el));
+    }
     return el;
   };
   notes.forEach(show);
@@ -120,6 +165,17 @@ function createPanel() {
     selected = element = null;
   };
 
+  // delete a note and save straight away
+  const remove = async (note: Note, el: HTMLElement) => {
+    notes.splice(notes.indexOf(note), 1);
+    el.remove();
+    if (selected === note) {
+      unselect();
+      input.value = "";
+    }
+    status.textContent = await save();
+  };
+
   input.oninput = () => {
     if (!selected) return;
     selected.text = input.value;
@@ -144,23 +200,12 @@ function createPanel() {
       placing = true;
       status.textContent = "Now tap the paper where you want it.";
     }
-    if (button.dataset.do === "delete" && selected) {
-      notes.splice(notes.indexOf(selected), 1);
-      element!.remove();
-      unselect();
-      input.value = "";
-    }
-    if (button.dataset.do === "save") {
-      const res = await fetch("/save-notes", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify(notes),
-      });
-      status.textContent = res.ok ? "Saved to src/notes.json ✔" : "Could not save.";
-    }
+    if (button.dataset.do === "delete" && selected) await remove(selected, element!);
+    if (button.dataset.do === "save") status.textContent = await save();
   };
 
   return {
+    remove,
     text: () => input.value.trim(),
     color: () => color,
     select(note: Note, el: HTMLElement) {

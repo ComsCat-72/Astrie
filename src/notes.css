@@ -1,0 +1,25 @@
+/* each page is drawn at 400 x 570, then scaled to the screen */
+.canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 400px;
+  height: 570px;
+  container-type: inline-size;
+  transform-origin: top left;
+  transform: scale(var(--scale, 1));
+}
+
+/* delete button (only appears while editing) */
+.note .remove {
+  position: absolute;
+  z-index: 1;
+  top: -10px;
+  right: -10px;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 50%;
+  font: bold 18px/1 system-ui, sans-serif;
+  box-shadow: 0 2px 6px #0006;
+}
