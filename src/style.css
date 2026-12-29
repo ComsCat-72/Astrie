@@ -33,9 +33,6 @@ button { border: 0; background: #c4161c; color: #fff; cursor: pointer; }
 /* notebook */
 #scene { width: min(900px, 100%); }
 #book { margin: auto; transition: transform 0.6s ease; }
-nav { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 20px; }
-nav button { white-space: nowrap; }
-nav span { font-size: 1.1rem; text-align: center; }
 
 .page { overflow: hidden; }
 
@@ -67,9 +64,6 @@ nav span { font-size: 1.1rem; text-align: center; }
 .sheet h3 { color: #c4161c; font-size: 1.8rem; text-transform: uppercase; line-height: 1.1; }
 .sheet small { font-size: 1.1rem; border-bottom: 2px solid #c4161c; }
 .sheet p { font-size: 1.35rem; line-height: 1.25; }
-.sheet img { width: 100%; height: 100%; object-fit: cover; }
-.sheet footer { margin-top: auto; opacity: 0.5; }
-
 /* photos shrink to whatever room the words leave */
 .photos {
   flex: 1;
@@ -90,13 +84,9 @@ nav span { font-size: 1.1rem; text-align: center; }
 }
 .photos figure + figure { transform: rotate(3deg); }
 .photos figure:only-child { width: 80%; }
-.photos figure:not(:only-child) {
-  width: 48%;
-  height: 100%;
-  max-height: 240px;
-  align-self: center;
-  padding: 6px 6px 18px;
-}
+.photos figure:not(:only-child) { width: 48%; max-height: 240px; align-self: center; height: 100%; padding: 6px 6px 18px; }
+.sheet img { width: 100%; height: 100%; object-fit: cover; }
+.sheet footer { margin-top: auto; opacity: 0.5; }
 
 /* ===== spiral notebook design ===== */
 .paper {
@@ -142,13 +132,14 @@ nav span { font-size: 1.1rem; text-align: center; }
 .sheet p { font-size: 1.3rem; line-height: var(--line); }
 .sheet .photos { flex: 1; max-height: 280px; padding: 6px 0; }
 .sheet footer { line-height: var(--line); font-size: 0.9rem; transform: translateY(28px); margin-top: auto; }
+
 /* photo on the front cover */
 .cover figure {
   position: absolute;
-  top: 33%;
+  top: 34%;
   left: 21%;
   width: 58%;
-  height: 38%;
+  height: 40%;
   padding: 7px;
   background: #fff;
   box-shadow: 0 6px 14px #0006;
@@ -193,3 +184,83 @@ body {
 @media (max-width: 600px) {
   .coffee { left: 40%; bottom: -14px; }
 }
+
+/* ===== sticky notes ===== */
+.paper { container-type: inline-size; }
+.note {
+  position: absolute;
+  z-index: 2;
+  width: 40%;
+  min-height: 34cqw;
+  display: grid;
+  place-items: center;
+  padding: 4cqw 3cqw;
+  font-size: 6cqw;
+  line-height: 1.15;
+  text-align: center;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #2b2b35;
+  border-radius: 1px 1px 12% 2px / 1px 1px 5% 2px;
+  box-shadow: 0 1px 2px #0003, 0 8px 12px -6px #0006;
+  transform-origin: top center;
+  /* stick on, then move gently like loose paper */
+  animation:
+    stick 0.7s 0.2s cubic-bezier(0.2, 1.4, 0.4, 1) backwards,
+    flutter 4s 1s ease-in-out infinite;
+}
+/* the glued strip at the top */
+.note::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 18%;
+  background: linear-gradient(#0000000f, #0000);
+}
+/* the lifted bottom corner */
+.note::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 22%;
+  height: 22%;
+  border-radius: 100% 0 12% 0;
+  background: linear-gradient(135deg, #fff0 50%, #ffffff8c 75%, #0000001f);
+  box-shadow: 3px 3px 8px -4px #0007;
+}
+.note:nth-of-type(even) { animation-delay: 0.45s, 2.2s; }
+
+@keyframes stick {
+  from { opacity: 0; transform: translateY(-20px) scale(1.25) rotateX(35deg); }
+}
+@keyframes flutter {
+  50% { transform: perspective(400px) rotateX(7deg) skewX(0.6deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .note { animation: none; }
+}
+
+/* ===== note editor (only on your computer) ===== */
+.editor {
+  position: fixed;
+  z-index: 10;
+  left: 12px;
+  bottom: 12px;
+  width: 230px;
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 10px 30px #0007;
+  font: 13px system-ui, sans-serif;
+  user-select: text;
+}
+.editor textarea { font: 18px "Caveat", cursive; padding: 8px; resize: none; }
+.swatches, .actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.swatches button { width: 26px; height: 26px; padding: 0; border-radius: 50%; border: 1px solid #0003; color: #333; }
+.swatches button.on { outline: 3px solid #333; }
+.actions button { flex: 1; font: 600 13px system-ui, sans-serif; padding: 8px 4px; white-space: nowrap; }
+body:has(.editor) .note { cursor: grab; touch-action: none; animation: none; }
+.note.selected { outline: 2px dashed #c4161c; }
