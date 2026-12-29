@@ -1,7 +1,7 @@
 // ✏️ This is the only file you need to edit.
 
 // The two secret names (capital letters and outer spaces are ignored)
-export const SECRET = { her: "a", me: "b" };
+export const SECRET = { her: "x", me: "y" };
 
 export const COVER_TITLE = "Our love story";
 export const COVER_PHOTO = "cover.jpeg"; // in public/photos/
