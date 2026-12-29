@@ -2,7 +2,8 @@ import { PageFlip } from "page-flip";
 import "@fontsource/great-vibes";
 import "@fontsource/caveat";
 import "./style.css";
-import { SECRET, COVER_TITLE, PAGES, type Page } from "./content";
+import { addDecor } from "./decor";
+import { SECRET, COVER_TITLE, COVER_PHOTO, PAGES, type Page } from "./content";
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const clean = (s: string) => s.trim().toLowerCase();
@@ -14,8 +15,13 @@ const heartbeat = `<svg viewBox="0 0 300 70" aria-hidden="true">
 
 function cover(front: boolean): string {
   return `<div class="page cover" data-density="hard">
-    ${front ? `${heartbeat}<h2>${COVER_TITLE}</h2>` : `<h2>forever ❤</h2>`}
+    ${front ? `${heartbeat}${figure(COVER_PHOTO, "Us")}<h2>${COVER_TITLE}</h2>` : `<h2>forever Mi Love <br> Astrie</br> ❤</h2>`}
   </div>`;
+}
+
+function figure(file: string, alt: string): string {
+  return `<figure><img src="${import.meta.env.BASE_URL}photos/${file}" alt="${alt}"
+    onerror="this.parentElement.textContent='Add public/photos/${file}'"></figure>`;
 }
 
 function inner(page: Page | undefined, i: number): string {
@@ -24,11 +30,41 @@ function inner(page: Page | undefined, i: number): string {
   return `<div class="page paper"><div class="sheet">
     <h3>${title}</h3>
     ${date ? `<small>${date}</small>` : ""}
-    ${photo ? `<figure><img src="${import.meta.env.BASE_URL}photos/${photo}" alt="${title}"
-      onerror="this.parentElement.textContent='Add public/photos/${photo}'"></figure>` : ""}
+    ${photo ? `<div class="photos">${[photo].flat().map((f) => figure(f, title)).join("")}</div>` : ""}
     ${text ? `<p>${text}</p>` : ""}
     <footer>${i + 1}</footer>
   </div></div>`;
+}
+
+// scroll, swipe (any direction), drag or tap to turn one page at a time
+function turnByScrolling(flip: PageFlip) {
+  let readyAt = 0;
+  const turn = (forward: boolean) => {
+    if (Date.now() < readyAt) return;
+    readyAt = Date.now() + 1000; // wait for the animation to finish
+    if (forward) flip.flipNext();
+    else flip.flipPrev();
+  };
+
+  addEventListener("wheel", (e) => {
+    const d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+    if (Math.abs(d) > 10) turn(d > 0);
+  }, { passive: true });
+
+  let start: { x: number; y: number } | null = null;
+  addEventListener("pointerdown", (e) => {
+    start = { x: e.clientX, y: e.clientY };
+  });
+  addEventListener("pointercancel", () => (start = null));
+  addEventListener("pointerup", (e) => {
+    if (!start) return;
+    const dx = start.x - e.clientX;
+    const dy = start.y - e.clientY;
+    start = null;
+    const swipe = Math.abs(dx) > Math.abs(dy) ? dx : dy; // left or up = next
+    if (Math.abs(swipe) > 30) turn(swipe > 0);
+    else turn(e.clientX > innerWidth * 0.35); // tap: left side goes back
+  });
 }
 
 function openBook() {
@@ -52,6 +88,7 @@ function openBook() {
     maxShadowOpacity: 0.4,
     flippingTime: 900,
     mobileScrollSupport: false,
+    useMouseEvents: false, // we handle touch and mouse ourselves
   });
   flip.loadFromHTML(book.querySelectorAll<HTMLElement>(".page"));
 
@@ -66,13 +103,14 @@ function openBook() {
   flip.on("changeOrientation", center);
   center();
 
-  $("prev").onclick = () => flip.flipPrev();
-  $("next").onclick = () => flip.flipNext();
   addEventListener("keydown", (e) => {
     if (e.key === "ArrowRight") flip.flipNext();
     if (e.key === "ArrowLeft") flip.flipPrev();
   });
+  turnByScrolling(flip);
 }
+
+addDecor();
 
 $<HTMLFormElement>("lock").addEventListener("submit", (e) => {
   e.preventDefault();

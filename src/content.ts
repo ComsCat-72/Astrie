@@ -1,21 +1,24 @@
 // ✏️ This is the only file you need to edit.
 
 // The two secret names (capital letters and outer spaces are ignored)
-export const SECRET = { her: "sunshine", me: "comscat" };
+export const SECRET = { her: "a", me: "b" };
 
 export const COVER_TITLE = "Our love story";
+export const COVER_PHOTO = "cover.jpeg"; // in public/photos/
 
 export type Page = {
   title: string;
   text?: string;
-  photo?: string; // file name inside public/photos/
+  photo?: string | string[]; // one file name, or two: ["a.jpg", "b.jpg"]
   date?: string; // small label under the title
+  //  photo?: string | string[]; // one file name, or two: ["a.jpg", "b.jpg"]
 };
 
 export const PAGES: Page[] = [
   {
     title: "To my favourite person",
-    text: "I made this little book so you can hold our story in your hands, even through a screen. Turn slowly.",
+    text: "<b>I made this little book so you can hold our story in your hands</b>, even through a screen. Turn slowly.",
+    photo: ["cov.jpeg", "1.jpg", "2.jpg"]
   },
   {
     title: "The day we met",

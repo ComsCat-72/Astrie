@@ -67,16 +67,129 @@ nav span { font-size: 1.1rem; text-align: center; }
 .sheet h3 { color: #c4161c; font-size: 1.8rem; text-transform: uppercase; line-height: 1.1; }
 .sheet small { font-size: 1.1rem; border-bottom: 2px solid #c4161c; }
 .sheet p { font-size: 1.35rem; line-height: 1.25; }
-/* the photo shrinks to whatever room the words leave */
-.sheet figure {
+.sheet img { width: 100%; height: 100%; object-fit: cover; }
+.sheet footer { margin-top: auto; opacity: 0.5; }
+
+/* photos shrink to whatever room the words leave */
+.photos {
   flex: 1;
   min-height: 0;
-  width: 80%;
+  width: 100%;
   max-height: 300px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+.photos figure {
+  min-width: 0;
+  min-height: 0;
   padding: 8px 8px 22px;
   background: #fff;
   box-shadow: 0 4px 12px #0003;
   transform: rotate(-2deg);
 }
-.sheet img { width: 100%; height: 100%; object-fit: cover; }
-.sheet footer { margin-top: auto; opacity: 0.5; }
+.photos figure + figure { transform: rotate(3deg); }
+.photos figure:only-child { width: 80%; }
+.photos figure:not(:only-child) {
+  width: 48%;
+  height: 100%;
+  max-height: 240px;
+  align-self: center;
+  padding: 6px 6px 18px;
+}
+
+/* ===== spiral notebook design ===== */
+.paper {
+  --line: 28px;
+  background: #fdfcf8;
+  box-shadow: inset 0 0 24px #0000000d;
+}
+/* gold rings on the inner edge */
+.paper::before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+  left: 0;
+  width: 28px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Crect x='17' y='8' width='7' height='12' rx='1.5' fill='%233b342c'/%3E%3Cpath d='M0 11H18M0 17H18' stroke='%23b8923e' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") repeat-y;
+}
+/* on the left-hand page the rings sit on the right */
+.paper.--left::before { left: auto; right: 0; transform: scaleX(-1); }
+
+.sheet {
+  height: round(down, 100%, 28px);
+  gap: 0;
+  padding: 56px 20px 28px 38px;
+  background: repeating-linear-gradient(transparent 0 27px, #c9c6bd 27px 28px);
+}
+.paper.--left .sheet { padding: 56px 38px 28px 20px; }
+
+/* small header, like a printed notebook */
+.sheet::before {
+  content: "Our notes";
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  font: bold 12px system-ui, sans-serif;
+  color: #555;
+}
+.paper.--left .sheet::before { right: 38px; }
+
+/* words sit on the lines */
+.sheet h3 { font-size: 1.6rem; line-height: var(--line); }
+.sheet small { font-size: 1.15rem; line-height: var(--line); border: 0; color: #c4161c; }
+.sheet p { font-size: 1.3rem; line-height: var(--line); }
+.sheet .photos { flex: 1; max-height: 280px; padding: 6px 0; }
+.sheet footer { line-height: var(--line); font-size: 0.9rem; transform: translateY(28px); margin-top: auto; }
+/* photo on the front cover */
+.cover figure {
+  position: absolute;
+  top: 33%;
+  left: 21%;
+  width: 58%;
+  height: 38%;
+  padding: 7px;
+  background: #fff;
+  box-shadow: 0 6px 14px #0006;
+  color: #3a2a2a;
+  text-align: center;
+}
+.cover img { width: 100%; height: 100%; object-fit: cover; }
+
+/* stop the browser from scrolling or refreshing while she swipes */
+body { touch-action: none; overscroll-behavior: none; user-select: none; }
+img { -webkit-user-drag: none; }
+#book { cursor: pointer; }
+
+/* ===== desk surroundings ===== */
+body {
+  position: relative;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(92deg, #0000 0 38px, #0000001f 38px 40px, #0000 40px 90px),
+    repeating-linear-gradient(88deg, #0000 0 11px, #ffffff0a 11px 13px),
+    radial-gradient(circle at 50% 40%, #6b3526, #331610);
+}
+#lock, #scene { position: relative; z-index: 1; }
+.decor {
+  position: fixed;
+  pointer-events: none;
+  filter: drop-shadow(4px 8px 6px #0007);
+}
+.bouquet { top: -12px; left: -12px; width: clamp(150px, 24vw, 330px); }
+.laptop { top: -22px; right: -40px; width: clamp(150px, 22vw, 300px); transform: rotate(8deg); }
+.marigolds { bottom: -10px; right: -18px; width: clamp(110px, 15vw, 210px); }
+.coffee { bottom: 14px; left: 56%; width: clamp(90px, 10vw, 140px); }
+.pen { bottom: -30px; left: 8%; width: clamp(26px, 3vw, 40px); transform: rotate(-28deg); }
+.petals { bottom: 8%; left: 22%; width: 100px; }
+
+/* on wide screens, move the cup to the side of the book */
+@media (min-width: 1000px) {
+  .coffee { left: 2%; bottom: 30%; }
+  .pen { left: 16%; bottom: 2%; }
+}
+/* on phones, keep everything at the top and bottom edges */
+@media (max-width: 600px) {
+  .coffee { left: 40%; bottom: -14px; }
+}
