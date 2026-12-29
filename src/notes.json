@@ -1,26 +1,26 @@
 [
   {
-    "page": 0,
-    "x": 12,
-    "y": 50,
-    "color": "#f9a8b8",
-    "tilt": -4,
-    "text": "Reminder:\nyou are loved ❤"
-  },
-  {
-    "page": 0,
-    "x": 50,
-    "y": 66,
-    "color": "#aee1f5",
-    "tilt": 5,
-    "text": "Don't forget\nto smile today :)"
-  },
-  {
     "page": 1,
-    "x": 56,
+    "x": 49,
     "y": 70,
     "color": "#ffb347",
     "tilt": -6,
     "text": "You piece of shit what do u think of this creativity"
+  },
+  {
+    "page": 3,
+    "x": 32,
+    "y": 37,
+    "color": "#c5ecb4",
+    "tilt": 5,
+    "text": "I love you ❤"
+  },
+  {
+    "page": 3,
+    "x": 41,
+    "y": 70,
+    "color": "#aee1f5",
+    "tilt": 2,
+    "text": "I love you ❤"
   }
 ]
