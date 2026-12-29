@@ -119,7 +119,7 @@ $<HTMLFormElement>("lock").addEventListener("submit", (e) => {
     clean($<HTMLInputElement>("me").value) === clean(SECRET.me);
 
   if (!ok) {
-    $("error").textContent = "Hmm… that's not us. Try again.";
+    $("error").textContent = "Hmm… that's not us. Hit the Road Dude.";
     return;
   }
   $("lock").hidden = true;
