@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>For you ❤</title>
+  </head>
+  <body>
+    <form id="lock">
+      <h1>This is only for you</h1>
+      <input id="her" placeholder="Your secret name" autocomplete="off" required />
+      <input id="me" placeholder="My secret name" autocomplete="off" required />
+      <button>Open ❤</button>
+      <p id="error" role="alert"></p>
+    </form>
+
+    <main id="scene" hidden>
+      <div id="book"></div>
+      <nav>
+        <button id="prev" type="button">‹ Back</button>
+        <span>Tap a page to turn it</span>
+        <button id="next" type="button">Next ›</button>
+      </nav>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

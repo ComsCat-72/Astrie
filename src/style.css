@@ -1,0 +1,82 @@
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+
+body {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  overflow-x: hidden;
+  padding: 16px;
+  background: radial-gradient(circle, #fbf1ee, #e6cfca);
+  font-family: "Caveat", cursive;
+  color: #3a2a2a;
+}
+
+/* lock screen */
+#lock {
+  display: grid;
+  gap: 14px;
+  width: min(340px, 100%);
+  padding: 32px 24px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 20px 50px #0002;
+  text-align: center;
+}
+h1, h2 { font-family: "Great Vibes", cursive; font-weight: 400; }
+h1 { color: #c4161c; font-size: 2.3rem; }
+input, button { font: 1.3rem "Caveat", cursive; padding: 10px 16px; border-radius: 30px; }
+input { border: 1px solid #d9b8b8; text-align: center; }
+button { border: 0; background: #c4161c; color: #fff; cursor: pointer; }
+#error { color: #c4161c; min-height: 1.5em; }
+
+/* notebook */
+#scene { width: min(900px, 100%); }
+#book { margin: auto; transition: transform 0.6s ease; }
+nav { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 20px; }
+nav button { white-space: nowrap; }
+nav span { font-size: 1.1rem; text-align: center; }
+
+.page { overflow: hidden; }
+
+.cover {
+  background-color: #c8141c;
+  background-image:
+    repeating-linear-gradient(0deg, #ffffff0d 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, #0000000f 0 1px, transparent 1px 3px);
+  box-shadow: inset 14px 0 18px -10px #0008;
+  color: #fff;
+  border-radius: 4px 8px 8px 4px;
+}
+.cover svg {
+  position: absolute; top: 16%; left: 10%; width: 80%;
+  fill: none; stroke: #fff; stroke-width: 2; stroke-linejoin: round; stroke-dasharray: 5 1;
+}
+.cover h2 { position: absolute; bottom: 14%; width: 100%; text-align: center; font-size: 3rem; }
+
+.paper { background: #fffdf6; box-shadow: inset 0 0 30px #8b6b3d22; }
+.sheet {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 24px 22px 10px;
+  text-align: center;
+}
+.sheet h3 { color: #c4161c; font-size: 1.8rem; text-transform: uppercase; line-height: 1.1; }
+.sheet small { font-size: 1.1rem; border-bottom: 2px solid #c4161c; }
+.sheet p { font-size: 1.35rem; line-height: 1.25; }
+/* the photo shrinks to whatever room the words leave */
+.sheet figure {
+  flex: 1;
+  min-height: 0;
+  width: 80%;
+  max-height: 300px;
+  padding: 8px 8px 22px;
+  background: #fff;
+  box-shadow: 0 4px 12px #0003;
+  transform: rotate(-2deg);
+}
+.sheet img { width: 100%; height: 100%; object-fit: cover; }
+.sheet footer { margin-top: auto; opacity: 0.5; }
