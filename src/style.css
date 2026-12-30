@@ -117,7 +117,7 @@ button { border: 0; background: #c4161c; color: #fff; cursor: pointer; }
 
 /* small header, like a printed notebook */
 .sheet::before {
-  content: "Our notes";
+  content: "Astrie & Ezie";
   position: absolute;
   top: 16px;
   right: 18px;
