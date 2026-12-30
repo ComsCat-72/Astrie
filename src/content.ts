@@ -26,7 +26,7 @@ export const PAGES: Page[] = [
   ...story("mirror"),
   ...story("myname"),
   ...story("ourcalls"),
-  ...story("wife-material"),
+  ...story("wifey"),
 
 
 
