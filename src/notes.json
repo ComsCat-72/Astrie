@@ -41,50 +41,34 @@
   },
   {
     "page": 29,
-    "x": 10,
-    "y": 5,
-    "color": "#ffb347",
-    "tilt": -1,
-    "text": "I love you ❤"
-  },
-  {
-    "page": 29,
-    "x": 11,
-    "y": 36,
-    "color": "#fde98a",
-    "tilt": 0,
-    "text": "Poco Loco ❤"
-  },
-  {
-    "page": 29,
-    "x": 52,
+    "x": 49,
     "y": 70,
-    "color": "#aee1f5",
-    "tilt": -3,
-    "text": "Mummy❤"
-  },
-  {
-    "page": 29,
-    "x": 7,
-    "y": 68,
-    "color": "#f9a8b8",
-    "tilt": -4,
-    "text": "Sexy lady ❤"
-  },
-  {
-    "page": 29,
-    "x": 55,
-    "y": 44,
     "color": "#ffb347",
     "tilt": -2,
     "text": "Sinners Hidden Bible❤"
   },
   {
-    "page": 29,
-    "x": 57,
-    "y": 12,
-    "color": "#ffb347",
-    "tilt": 4,
-    "text": "Let our intrusive thought win Babe. ❤"
+    "page": 32,
+    "x": 7,
+    "y": 28,
+    "color": "#c8f04a",
+    "tilt": 3,
+    "text": "Only intrusive thought will win"
+  },
+  {
+    "page": 32,
+    "x": 3,
+    "y": 56,
+    "color": "#5fd4c4",
+    "tilt": 2,
+    "text": "What if  ❤"
+  },
+  {
+    "page": 32,
+    "x": 46,
+    "y": 60,
+    "color": "#c8f04a",
+    "tilt": -3,
+    "text": "I love you Mummy ❤"
   }
 ]
