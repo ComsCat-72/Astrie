@@ -18,8 +18,9 @@ export const PAGES: Page[] = [
   ...story("cover_page_story"),
   ...story("the-day-we-met"),
   ...story("first-visit"),
+  ...story("stalking"),
+  ...story("oneNecklace"),
   ...story("first-nude"),
-
 
 
 
