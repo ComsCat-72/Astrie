@@ -17,13 +17,15 @@ export type Page = {
 export const PAGES: Page[] = [
   ...story("cover_page_story"),
   ...story("the-day-we-met"),
+  ...story("first-visit"),
+  ...story("first-nude"),
 
 
 
 
 
 
-  
+
   // {
   //   title: "The day we became us",
   //   date: "Write the date here",
