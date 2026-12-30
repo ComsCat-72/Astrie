@@ -1,0 +1,2 @@
+/* long stories read better lined up on the left */
+.sheet .long { display: block; width: 100%; text-align: left; white-space: pre-line; }
