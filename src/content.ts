@@ -27,11 +27,7 @@ export const PAGES: Page[] = [
   ...story("myname"),
   ...story("ourcalls"),
   ...story("wifey"),
-
-
-
-
-
+  ...story("2ndjanuary"),
 
   // {
   //   title: "The day we became us",
