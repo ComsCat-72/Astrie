@@ -2,9 +2,9 @@
 import { story } from "./stories";
 
 // The two secret names (capital letters and outer spaces are ignored)
-export const SECRET = { her: "a", me: "b" };
+export const SECRET = { her: "Mbabazi", me: "Ezie" };
 
-export const COVER_TITLE = "Cleopatra's Journal"; // on the cover
+export const COVER_TITLE = "Cleopatra's Journal"; // 
 export const COVER_PHOTO = "cover.jpeg"; // in public/photos/
 
 export type Page = {
